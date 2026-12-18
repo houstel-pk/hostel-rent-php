@@ -1,0 +1,37 @@
+{
+    "name": "houstel/hostel-rent",
+    "description": "Rent maths for hostels and shared rentals: prorated rent, bill splitting by days or sub-meter units, rent-day due dates, late fees and deposit refunds. Framework-agnostic, with Laravel auto-discovery.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["hostel", "rent", "proration", "prorated-rent", "bill-split", "billing", "property-management", "laravel", "pakistan"],
+    "homepage": "https://github.com/houstel-pk/hostel-rent-php",
+    "authors": [
+        { "name": "Houstel.pk", "email": "hello@houstel.pk", "homepage": "https://houstel.pk" }
+    ],
+    "require": {
+        "php": "^8.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5 || ^11.0"
+    },
+    "suggest": {
+        "illuminate/support": "For the Laravel service provider and HostelRent facade"
+    },
+    "autoload": {
+        "psr-4": { "Houstel\\HostelRent\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "Houstel\\HostelRent\\Tests\\": "tests/" }
+    },
+    "extra": {
+        "laravel": {
+            "providers": ["Houstel\\HostelRent\\Laravel\\HostelRentServiceProvider"],
+            "aliases": { "HostelRent": "Houstel\\HostelRent\\Laravel\\HostelRentFacade" }
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": { "sort-packages": true },
+    "minimum-stability": "stable"
+}
